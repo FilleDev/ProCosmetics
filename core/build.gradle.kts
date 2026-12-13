@@ -42,7 +42,7 @@ dependencies {
     {
         exclude(group = "io.papermc.paper")
     }
-    compileOnly("com.sk89q.worldguard:worldguard-bukkit:7.0.17-SNAPSHOT")
+    compileOnly("com.sk89q.worldguard:worldguard-bukkit:7.1.0-SNAPSHOT")
     {
         exclude(group = "com.google.guava")
         exclude(group = "com.google.code.gson")
