@@ -29,7 +29,7 @@ import org.bukkit.event.player.PlayerBucketEntityEvent;
 import org.bukkit.event.vehicle.VehicleDamageEvent;
 import org.bukkit.event.vehicle.VehicleDestroyEvent;
 import org.bukkit.event.vehicle.VehicleEnterEvent;
-import se.filledev.procosmetics.util.MetadataUtil;
+import se.filledev.procosmetics.api.util.MetadataUtil;
 
 public class EntityListener implements Listener {
 

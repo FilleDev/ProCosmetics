@@ -41,7 +41,7 @@ import se.filledev.procosmetics.cosmetic.CosmeticImpl;
 import se.filledev.procosmetics.nms.EntityTrackerImpl;
 import se.filledev.procosmetics.util.FastMathUtil;
 import se.filledev.procosmetics.util.MathUtil;
-import se.filledev.procosmetics.util.MetadataUtil;
+import se.filledev.procosmetics.api.util.MetadataUtil;
 import se.filledev.procosmetics.util.item.Heads;
 import se.filledev.procosmetics.util.item.ItemBuilderImpl;
 import se.filledev.procosmetics.util.material.Materials;

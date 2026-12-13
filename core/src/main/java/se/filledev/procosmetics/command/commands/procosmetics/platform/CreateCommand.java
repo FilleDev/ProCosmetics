@@ -27,7 +27,7 @@ import se.filledev.procosmetics.api.user.User;
 import se.filledev.procosmetics.command.SubCommand;
 import se.filledev.procosmetics.util.LocationUtil;
 import se.filledev.procosmetics.util.MathUtil;
-import se.filledev.procosmetics.util.MetadataUtil;
+import se.filledev.procosmetics.api.util.MetadataUtil;
 import se.filledev.procosmetics.util.structure.NamedStructureData;
 import se.filledev.procosmetics.util.structure.StructureDataImpl;
 import se.filledev.procosmetics.util.structure.StructureReader;

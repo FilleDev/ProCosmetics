@@ -35,7 +35,7 @@ import se.filledev.procosmetics.api.nms.NMSEntity;
 import se.filledev.procosmetics.api.user.User;
 import se.filledev.procosmetics.cosmetic.morph.FlyableMorph;
 import se.filledev.procosmetics.util.MathUtil;
-import se.filledev.procosmetics.util.MetadataUtil;
+import se.filledev.procosmetics.api.util.MetadataUtil;
 
 public class Wither extends FlyableMorph implements Listener {
 

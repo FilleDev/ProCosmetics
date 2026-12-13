@@ -25,7 +25,7 @@ import org.bukkit.util.Vector;
 import se.filledev.procosmetics.api.util.structure.StructureData;
 import se.filledev.procosmetics.api.util.structure.type.FakeBlockStructure;
 import se.filledev.procosmetics.util.MathUtil;
-import se.filledev.procosmetics.util.MetadataUtil;
+import se.filledev.procosmetics.api.util.MetadataUtil;
 import se.filledev.procosmetics.util.structure.StructureImpl;
 
 import java.util.Map;

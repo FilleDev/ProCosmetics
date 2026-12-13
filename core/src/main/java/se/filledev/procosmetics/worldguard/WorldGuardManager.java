@@ -34,7 +34,7 @@ import org.bukkit.scheduler.BukkitTask;
 import se.filledev.procosmetics.api.ProCosmetics;
 import se.filledev.procosmetics.api.cosmetic.registry.CosmeticCategory;
 import se.filledev.procosmetics.api.user.User;
-import se.filledev.procosmetics.util.MetadataUtil;
+import se.filledev.procosmetics.api.util.MetadataUtil;
 
 import java.util.Set;
 

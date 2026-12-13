@@ -110,6 +110,8 @@ public class ProCosmeticsPlugin extends JavaPlugin implements ProCosmetics {
         }
         logger.info("Initializing...");
 
+        ProCosmeticsProvider.register(this);
+
         ResourceExporter.export(this);
 
         configManager = new ConfigManagerImpl(this);
@@ -154,7 +156,6 @@ public class ProCosmeticsPlugin extends JavaPlugin implements ProCosmetics {
         if (redisManager != null) {
             redisManager.registerChannels();
         }
-        ProCosmeticsProvider.register(this);
 
         logger.info("Initialized!");
     }
