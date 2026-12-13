@@ -21,7 +21,7 @@ dependencies {
 
     compileOnlyApi("net.kyori:adventure-api:4.26.1")
     compileOnlyApi("net.kyori:adventure-text-minimessage:4.26.1")
-    compileOnlyApi("it.unimi.dsi:fastutil:8.5.18")
+    compileOnlyApi("it.unimi.dsi:fastutil:8.5.19")
 
     // Annotations
     compileOnlyApi("org.jetbrains:annotations:26.1.0")
