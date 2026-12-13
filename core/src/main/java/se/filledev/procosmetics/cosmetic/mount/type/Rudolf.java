@@ -86,13 +86,19 @@ public class Rudolf implements MountBehavior {
         horse.setAdult();
         horse.setTamed(true);
         horse.getInventory().setSaddle(SADDLE_ITEM);
+    }
 
+    // addPassenger must be called after the horse has spawned. If the packet entities are
+    // added as passengers during setupEntity, the server adds them to the world together
+    // with the horse, turning them into real entities that are saved to the world.
+    @Override
+    public void postSetupEntity(CosmeticContext<MountType> context, Entity entity, NMSEntity nmsEntity) {
         for (int i = 0; i < 2; i++) {
             int index = i;
-            spawnDisplayEntity(context, horse, HORN_ITEM, itemDisplay ->
+            spawnDisplayEntity(context, entity, HORN_ITEM, itemDisplay ->
                     applyHornTransformation(itemDisplay, index));
         }
-        spawnDisplayEntity(context, horse, NOSE_ITEM, this::applyNoseTransformation);
+        spawnDisplayEntity(context, entity, NOSE_ITEM, this::applyNoseTransformation);
 
         tracker.startTracking();
     }
@@ -130,19 +136,19 @@ public class Rudolf implements MountBehavior {
     }
 
     private void spawnDisplayEntity(CosmeticContext<MountType> context,
-                                    Horse horse,
+                                    Entity entity,
                                     ItemStack itemStack,
                                     Consumer<ItemDisplay> transformer) {
         NMSEntity nmsEntity = context.getPlugin().getNMSManager()
-                .createEntity(horse.getWorld(), EntityType.ITEM_DISPLAY, tracker);
+                .createEntity(entity.getWorld(), EntityType.ITEM_DISPLAY, tracker);
 
         if (nmsEntity.getBukkitEntity() instanceof ItemDisplay itemDisplay) {
             itemDisplay.setItemStack(itemStack);
             itemDisplay.setTeleportDuration(TELEPORT_DURATION_TICKS);
             transformer.accept(itemDisplay);
-            horse.addPassenger(itemDisplay);
+            entity.addPassenger(itemDisplay);
         }
-        nmsEntity.setPositionRotation(horse.getLocation());
+        nmsEntity.setPositionRotation(entity.getLocation());
         displayEntities.add(nmsEntity);
     }
 
