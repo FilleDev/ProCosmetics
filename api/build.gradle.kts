@@ -17,7 +17,7 @@ repositories {
 
 dependencies {
     // Spigot API
-    compileOnly("org.spigotmc:spigot-api:26.2-R0.1-SNAPSHOT")
+    compileOnly("org.spigotmc:spigot-api:26.4-R0.1-SNAPSHOT")
 
     compileOnlyApi("net.kyori:adventure-api:4.26.1")
     compileOnlyApi("net.kyori:adventure-text-minimessage:4.26.1")
