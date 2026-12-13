@@ -37,8 +37,8 @@ publishing {
             url = uri("https://repo.filledev.se/releases")
 
             credentials {
-                username = providers.gradleProperty("reposiliteUsername").get()
-                password = providers.gradleProperty("reposiliteToken").get()
+                username = providers.gradleProperty("reposiliteUsername").orNull
+                password = providers.gradleProperty("reposiliteToken").orNull
             }
         }
     }

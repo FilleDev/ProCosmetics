@@ -1,0 +1,58 @@
+name: Build
+
+on:
+  push:
+    branches: [ master ]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  # Spigot versions the project compiles against
+  SPIGOT_VERSIONS: "26.1.2 26.2 26.3"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Set up Java 25
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 25
+
+      - name: Restore Spigot
+        id: spigot-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/.m2/repository/org/spigotmc
+          key: spigot-${{ env.SPIGOT_VERSIONS }}
+
+      - name: Build Spigot with BuildTools
+        if: steps.spigot-cache.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p buildtools && cd buildtools
+          curl -fsSL -o BuildTools.jar https://hub.spigotmc.org/jenkins/job/BuildTools/lastSuccessfulBuild/artifact/target/BuildTools.jar
+          for version in $SPIGOT_VERSIONS; do
+            java -jar BuildTools.jar --rev "$version"
+          done
+
+      # Saved right away, so a failing build doesn't throw away the BuildTools run
+      - name: Save Spigot
+        if: steps.spigot-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ~/.m2/repository/org/spigotmc
+          key: spigot-${{ env.SPIGOT_VERSIONS }}
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v5
+
+      - name: Build
+        run: ./gradlew build
