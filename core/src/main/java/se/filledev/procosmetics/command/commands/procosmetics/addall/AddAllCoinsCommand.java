@@ -28,7 +28,7 @@ public class AddAllCoinsCommand extends SubCommand<CommandSender> {
 
     public AddAllCoinsCommand(ProCosmeticsPlugin plugin) {
         super(plugin, "procosmetics.command.addall.coins", true);
-        addFlats("allall", "coins");
+        addFlats("addall", "coins");
         addArgument(Integer.class, "amount");
     }
 
