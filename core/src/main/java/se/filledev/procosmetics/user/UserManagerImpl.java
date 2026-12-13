@@ -106,6 +106,10 @@ public class UserManagerImpl implements UserManager {
                         user = plugin.getDatabase().insertUser(uuid, name);
                     } else if (!user.getName().equals(name)) {
                         plugin.getDatabase().updateName(user, name);
+
+                        if (user instanceof UserImpl userImpl) {
+                            userImpl.setName(name);
+                        }
                     }
 
                     if (user != null) {
