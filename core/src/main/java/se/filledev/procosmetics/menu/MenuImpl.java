@@ -91,14 +91,14 @@ public abstract class MenuImpl implements Menu {
         }
         int actualSlot = getActualSlot(slot);
 
-        if (actualSlot > inventory.getSize()) {
+        if (actualSlot < 0 || actualSlot >= inventory.getSize()) {
             ItemMeta itemMeta = itemStack.getItemMeta();
             String itemName = itemMeta != null && itemMeta.hasDisplayName()
                     ? ChatColor.stripColor(itemMeta.getDisplayName())
                     : itemStack.getType().name();
 
             plugin.getJavaPlugin().getLogger().log(Level.WARNING, "Cannot add item " + itemName + " to menu " + title + ". Slot " + actualSlot
-                    + " exceeds inventory size of " + inventory.getSize() + ".");
+                    + " is outside the inventory size of " + inventory.getSize() + ".");
             return;
         }
         inventory.setItem(actualSlot, itemStack);
