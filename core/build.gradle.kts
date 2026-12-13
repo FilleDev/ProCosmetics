@@ -22,7 +22,7 @@ dependencies {
     // Runtime libraries (will be shaded)
     implementation("dev.dejvokep:boosted-yaml:1.3.7")
     implementation("com.github.FilleDev:NoteBlockAPI:1.7.0")
-    implementation("org.mongodb:mongodb-driver-sync:5.8.0")
+    implementation("org.mongodb:mongodb-driver-sync:5.17.0")
     implementation("com.zaxxer:HikariCP:7.1.0")
     implementation("redis.clients:jedis:7.5.2")
     implementation("org.bstats:bstats-bukkit:3.2.1")
