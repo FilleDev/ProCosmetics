@@ -31,3 +31,6 @@ outputFiles.bin
 /dist/
 /nbdist/
 /.nb-gradle/
+
+run/
+smoke-test/
