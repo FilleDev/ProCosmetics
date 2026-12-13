@@ -174,6 +174,7 @@ public class ProCosmeticsPlugin extends JavaPlugin implements ProCosmetics {
                 new InventoryListener(),
                 new PlayerListener(this)
         );
+        registerListeners(platformAdapter.createListeners(this).toArray(Listener[]::new));
     }
 
     @Override

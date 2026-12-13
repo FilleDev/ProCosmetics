@@ -25,10 +25,13 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.TextDisplay;
+import org.bukkit.event.Listener;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.jetbrains.annotations.Nullable;
+import se.filledev.procosmetics.api.ProCosmetics;
 import se.filledev.procosmetics.api.platform.PlatformAdapter;
+import se.filledev.procosmetics.platform.listener.EntityListener;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -84,5 +87,10 @@ public class PaperAdapter implements PlatformAdapter {
     @Override
     public Inventory createInventory(Player player, int rows, Component title) {
         return Bukkit.createInventory(player, rows, title);
+    }
+
+    @Override
+    public List<Listener> createListeners(ProCosmetics plugin) {
+        return List.of(new EntityListener());
     }
 }
