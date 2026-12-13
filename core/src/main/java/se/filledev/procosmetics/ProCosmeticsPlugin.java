@@ -284,7 +284,7 @@ public class ProCosmeticsPlugin extends JavaPlugin implements ProCosmetics {
         if (configManager.getMainConfig().getBoolean("settings.check_updates")) {
             ayncExecutor.execute(() -> {
                 try {
-                    URLConnection urlConnection = URI.create("https://api.spigotmc.org/legacy/update.php?resource=49106").toURL().openConnection();
+                    URLConnection urlConnection = URI.create("https://api.spigotmc.org/legacy/update.php?resource=137754").toURL().openConnection();
                     urlConnection.setConnectTimeout(1000);
 
                     try (BufferedReader reader = new BufferedReader(new InputStreamReader(urlConnection.getInputStream()))) {
@@ -292,7 +292,8 @@ public class ProCosmeticsPlugin extends JavaPlugin implements ProCosmetics {
                         String line = reader.readLine();
 
                         if (!line.equalsIgnoreCase(version)) {
-                            getLogger().log(Level.INFO, "There is a newer version available for " + getName() + ". Currently running " + version + " and the latest release is " + line + ".");
+                            getLogger().log(Level.INFO, "There is a newer version available for " + getName()
+                                    + ". Currently running " + version + " and the latest release is " + line + ".");
                         }
                     }
                 } catch (IOException e) {
