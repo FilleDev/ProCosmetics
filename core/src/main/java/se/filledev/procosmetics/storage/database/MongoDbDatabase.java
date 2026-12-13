@@ -500,11 +500,27 @@ public class MongoDbDatabase extends DatabaseImpl {
                             .append("gadget", gadgetKey)
                             .append("amount", amount);
 
+                    // Only push if no other write has created the entry in the meantime
                     result = usersCollection.findOneAndUpdate(
-                            Filters.eq("id", user.getDatabaseId()),
+                            Filters.and(
+                                    Filters.eq("id", user.getDatabaseId()),
+                                    Filters.ne("gadget_ammo.gadget", gadgetKey)
+                            ),
                             Updates.push("gadget_ammo", newAmmo),
                             new FindOneAndUpdateOptions().returnDocument(ReturnDocument.AFTER)
                     );
+
+                    // Another write created the entry first, so increment that one instead
+                    if (result == null) {
+                        result = usersCollection.findOneAndUpdate(
+                                Filters.and(
+                                        Filters.eq("id", user.getDatabaseId()),
+                                        Filters.elemMatch("gadget_ammo", Filters.eq("gadget", gadgetKey))
+                                ),
+                                Updates.inc("gadget_ammo.$.amount", amount),
+                                new FindOneAndUpdateOptions().returnDocument(ReturnDocument.AFTER)
+                        );
+                    }
                 }
 
                 if (result != null) {
@@ -559,7 +575,11 @@ public class MongoDbDatabase extends DatabaseImpl {
                             if (newAmount == 0) {
                                 usersCollection.updateOne(
                                         Filters.eq("id", user.getDatabaseId()),
-                                        Updates.pull("gadget_ammo", Filters.eq("gadget", gadgetKey))
+                                        Updates.pull("gadget_ammo", Filters.and(
+                                                Filters.eq("gadget", gadgetKey),
+                                                // Keep the entry if another write added to it in the meantime
+                                                Filters.lte("amount", 0)
+                                        ))
                                 );
                             }
                             return BooleanIntPair.of(true, newAmount);
@@ -604,10 +624,25 @@ public class MongoDbDatabase extends DatabaseImpl {
                             .append("gadget", gadgetKey)
                             .append("amount", amount);
 
-                    usersCollection.updateOne(
-                            Filters.eq("id", user.getDatabaseId()),
+                    // Only push if no other write has created the entry in the meantime
+                    long matched = usersCollection.updateOne(
+                            Filters.and(
+                                    Filters.eq("id", user.getDatabaseId()),
+                                    Filters.ne("gadget_ammo.gadget", gadgetKey)
+                            ),
                             Updates.push("gadget_ammo", newAmmo)
-                    );
+                    ).getMatchedCount();
+
+                    // Another write created the entry first, so set that one instead
+                    if (matched == 0) {
+                        usersCollection.updateOne(
+                                Filters.and(
+                                        Filters.eq("id", user.getDatabaseId()),
+                                        Filters.elemMatch("gadget_ammo", Filters.eq("gadget", gadgetKey))
+                                ),
+                                Updates.set("gadget_ammo.$.amount", amount)
+                        );
+                    }
                 }
                 return BooleanIntPair.of(true, amount);
             } catch (Exception e) {
@@ -644,11 +679,27 @@ public class MongoDbDatabase extends DatabaseImpl {
                             .append("treasure_chest", treasureKey)
                             .append("amount", amount);
 
+                    // Only push if no other write has created the entry in the meantime
                     result = usersCollection.findOneAndUpdate(
-                            Filters.eq("id", user.getDatabaseId()),
+                            Filters.and(
+                                    Filters.eq("id", user.getDatabaseId()),
+                                    Filters.ne("treasure_chests.treasure_chest", treasureKey)
+                            ),
                             Updates.push("treasure_chests", newTreasure),
                             new FindOneAndUpdateOptions().returnDocument(ReturnDocument.AFTER)
                     );
+
+                    // Another write created the entry first, so increment that one instead
+                    if (result == null) {
+                        result = usersCollection.findOneAndUpdate(
+                                Filters.and(
+                                        Filters.eq("id", user.getDatabaseId()),
+                                        Filters.elemMatch("treasure_chests", Filters.eq("treasure_chest", treasureKey))
+                                ),
+                                Updates.inc("treasure_chests.$.amount", amount),
+                                new FindOneAndUpdateOptions().returnDocument(ReturnDocument.AFTER)
+                        );
+                    }
                 }
 
                 if (result != null) {
@@ -702,7 +753,11 @@ public class MongoDbDatabase extends DatabaseImpl {
                             if (newAmount == 0) {
                                 usersCollection.updateOne(
                                         Filters.eq("id", user.getDatabaseId()),
-                                        Updates.pull("treasure_chests", Filters.eq("treasure_chest", treasureKey))
+                                        Updates.pull("treasure_chests", Filters.and(
+                                                Filters.eq("treasure_chest", treasureKey),
+                                                // Keep the entry if another write added to it in the meantime
+                                                Filters.lte("amount", 0)
+                                        ))
                                 );
                             }
                             return BooleanIntPair.of(true, newAmount);
@@ -747,10 +802,25 @@ public class MongoDbDatabase extends DatabaseImpl {
                             .append("treasure_chest", treasureKey)
                             .append("amount", amount);
 
-                    usersCollection.updateOne(
-                            Filters.eq("id", user.getDatabaseId()),
+                    // Only push if no other write has created the entry in the meantime
+                    long matched = usersCollection.updateOne(
+                            Filters.and(
+                                    Filters.eq("id", user.getDatabaseId()),
+                                    Filters.ne("treasure_chests.treasure_chest", treasureKey)
+                            ),
                             Updates.push("treasure_chests", newTreasure)
-                    );
+                    ).getMatchedCount();
+
+                    // Another write created the entry first, so set that one instead
+                    if (matched == 0) {
+                        usersCollection.updateOne(
+                                Filters.and(
+                                        Filters.eq("id", user.getDatabaseId()),
+                                        Filters.elemMatch("treasure_chests", Filters.eq("treasure_chest", treasureKey))
+                                ),
+                                Updates.set("treasure_chests.$.amount", amount)
+                        );
+                    }
                 }
                 return BooleanIntPair.of(true, amount);
             } catch (Exception e) {
