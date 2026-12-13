@@ -59,7 +59,11 @@ public class LanguageManagerImpl implements LanguageManager {
 
         try {
             File file = new File(plugin.getJavaPlugin().getDataFolder(), "languages.json");
-            JsonArray json = GSON.fromJson(Files.newBufferedReader(file.toPath()), JsonArray.class);
+            JsonArray json;
+
+            try (Reader reader = Files.newBufferedReader(file.toPath())) {
+                json = GSON.fromJson(reader, JsonArray.class);
+            }
 
             for (JsonElement element : json) {
                 JsonObject languageObject = element.getAsJsonObject();
@@ -87,7 +91,11 @@ public class LanguageManagerImpl implements LanguageManager {
         try (DirectoryStream<Path> stream = Files.newDirectoryStream(languageFolder.toPath(), "*.json")) {
             for (Path path : stream) {
                 try {
-                    JsonObject json = GSON.fromJson(Files.newBufferedReader(path), JsonObject.class);
+                    JsonObject json;
+
+                    try (Reader reader = Files.newBufferedReader(path)) {
+                        json = GSON.fromJson(reader, JsonObject.class);
+                    }
                     String code = path.getName(path.getNameCount() - 1).toString().replace(".json", "");
                     Language language = getLanguage(code);
 
