@@ -19,7 +19,6 @@ package se.filledev.procosmetics.redis;
 
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
-import redis.clients.jedis.Jedis;
 import redis.clients.jedis.JedisPubSub;
 import se.filledev.procosmetics.ProCosmeticsPlugin;
 
@@ -52,7 +51,7 @@ public class PacketMessenger {
     public <T extends Message, R extends Channel<T>> R registerChannel(R channel) {
         return (R) channels.computeIfAbsent(channel.getName(), (name) -> {
             threadPool.submit(() -> {
-                try (Jedis jedis = plugin.getRedisManager().getRedis().getJedisPool().getResource()) {
+                try {
                     JedisPubSub pubSub = new JedisPubSub() {
 
                         @Override
@@ -75,7 +74,8 @@ public class PacketMessenger {
                         }
                     };
                     subscriptions.add(pubSub);
-                    jedis.subscribe(pubSub, name);
+                    // Blocks this thread and holds one pooled connection until unsubscribed
+                    plugin.getRedisManager().getRedis().getClient().subscribe(pubSub, name);
                 } catch (Exception e) {
                     plugin.getLogger().log(Level.SEVERE, "[REDIS] Failed to initialize channel " + name + ".", e);
                 }

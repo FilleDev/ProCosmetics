@@ -25,15 +25,17 @@ import java.util.logging.Level;
 
 public class RedisProvider {
 
-    private final JedisPool jedisPool;
+    private final RedisClient client;
     private final String serverId;
 
     public RedisProvider(ProCosmeticsPlugin plugin, String host, int port, String username, String password, boolean ssl) {
-        JedisPoolConfig poolConfig = new JedisPoolConfig();
-        HostAndPort hostAndPort = new HostAndPort(host, port);
         DefaultJedisClientConfig.Builder configBuilder = DefaultJedisClientConfig.builder()
-                .ssl(ssl)
                 .timeoutMillis(Protocol.DEFAULT_TIMEOUT);
+
+        // TLS with the JVM's default trust store and settings
+        if (ssl) {
+            configBuilder.sslOptions(SslOptions.defaults());
+        }
 
         // Only set username if it's not empty
         if (username != null && !username.isEmpty()) {
@@ -45,15 +47,18 @@ public class RedisProvider {
         }
         JedisClientConfig clientConfig = configBuilder.build();
 
-        this.jedisPool = new JedisPool(poolConfig, hostAndPort, clientConfig);
+        this.client = RedisClient.builder()
+                .hostAndPort(new HostAndPort(host, port))
+                .clientConfig(clientConfig)
+                .build();
         this.serverId = UUID.randomUUID().toString().substring(0, 8);
 
         testConnection(plugin);
     }
 
     public void testConnection(ProCosmeticsPlugin plugin) {
-        try (Jedis jedis = jedisPool.getResource()) {
-            String response = jedis.ping();
+        try {
+            String response = client.ping();
 
             if ("PONG".equals(response)) {
                 plugin.getLogger().log(Level.INFO, "[REDIS] Successfully connected to Redis server.");
@@ -65,13 +70,13 @@ public class RedisProvider {
     }
 
     public void close() {
-        if (jedisPool != null && !jedisPool.isClosed()) {
-            jedisPool.close();
+        if (client != null) {
+            client.close();
         }
     }
 
-    public JedisPool getJedisPool() {
-        return jedisPool;
+    public RedisClient getClient() {
+        return client;
     }
 
     public String getServerId() {

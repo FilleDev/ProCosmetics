@@ -19,7 +19,6 @@ package se.filledev.procosmetics.redis;
 
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
-import redis.clients.jedis.Jedis;
 import se.filledev.procosmetics.ProCosmeticsPlugin;
 
 import java.util.ArrayList;
@@ -70,9 +69,7 @@ public class Channel<T extends Message> {
 
         serializer.encode(message, jsonObject);
 
-        try (Jedis jedis = plugin.getRedisManager().getRedis().getJedisPool().getResource()) {
-            jedis.publish(name, GSON.toJson(jsonObject));
-        }
+        plugin.getRedisManager().getRedis().getClient().publish(name, GSON.toJson(jsonObject));
 
         if (handleLocally) {
             for (Consumer<T> listener : listeners) {
