@@ -99,7 +99,7 @@ public class PlaceholderAPIExpansion extends PlaceholderExpansion {
                 }
             }
         }
-        return identifier;
+        return null;
     }
 
     @Override
