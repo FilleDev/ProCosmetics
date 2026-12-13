@@ -184,6 +184,8 @@ public class ProCosmeticsPlugin extends JavaPlugin implements ProCosmetics {
             LogUtil.printUnsupported();
             return;
         }
+        menuManager.closeAll();
+
         if (redisManager != null) {
             redisManager.shutdown();
         }

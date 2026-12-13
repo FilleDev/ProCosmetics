@@ -26,7 +26,6 @@ import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.inventory.InventoryCloseEvent;
 import org.bukkit.event.inventory.InventoryDragEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
-import org.bukkit.event.server.PluginDisableEvent;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.InventoryHolder;
 import se.filledev.procosmetics.ProCosmeticsPlugin;
@@ -59,6 +58,13 @@ public class MenuManagerImpl implements MenuManager {
 
     public Menu getOpenMenu(Player player) {
         return openMenus.get(player.getUniqueId());
+    }
+
+    public void closeAll() {
+        for (Menu menu : List.copyOf(openMenus.values())) {
+            menu.close();
+        }
+        openMenus.clear();
     }
 
     private final class Listeners implements Listener {
@@ -129,16 +135,6 @@ public class MenuManagerImpl implements MenuManager {
 
             if (menu != null && menu.isValid()) {
                 menu.invalidate();
-            }
-        }
-
-        @EventHandler
-        private void onReload(PluginDisableEvent event) {
-            if (event.getPlugin() == plugin) {
-                for (Menu menu : List.copyOf(openMenus.values())) {
-                    menu.close();
-                }
-                openMenus.clear();
             }
         }
     }
