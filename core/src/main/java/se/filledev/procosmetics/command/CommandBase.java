@@ -168,7 +168,16 @@ public class CommandBase implements CommandExecutor, TabCompleter {
     private void registerArgumentTypes() {
         registerArgumentType(String.class, string -> string)
                 .registerArgumentType(Player.class, Bukkit::getPlayerExact)
-                .registerArgumentType(Integer.class, string -> StringUtils.isNumeric(string) ? Integer.parseInt(string) : 0)
-                .registerArgumentType(Boolean.class, string -> string.equalsIgnoreCase("true") || (string.equalsIgnoreCase("false") ? false : null));
+                .registerArgumentType(Integer.class, string -> {
+                    if (!StringUtils.isNumeric(string)) {
+                        return 0;
+                    }
+                    try {
+                        return Integer.parseInt(string);
+                    } catch (NumberFormatException e) {
+                        return 0; // Too large for an int
+                    }
+                })
+                .registerArgumentType(Boolean.class, string -> string.equalsIgnoreCase("true"));
     }
 }
