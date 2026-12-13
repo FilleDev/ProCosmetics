@@ -20,7 +20,7 @@ dependencies {
     compileOnly("org.jetbrains:annotations:26.1.0")
 
     // Runtime libraries (will be shaded)
-    implementation("dev.dejvokep:boosted-yaml:1.3.7")
+    implementation("dev.dejvokep:boosted-yaml:1.3.8")
     implementation("com.github.FilleDev:NoteBlockAPI:1.7.0")
     implementation("org.mongodb:mongodb-driver-sync:5.17.0")
     implementation("com.zaxxer:HikariCP:7.1.0")
