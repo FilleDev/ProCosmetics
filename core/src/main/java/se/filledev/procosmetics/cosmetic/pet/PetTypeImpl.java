@@ -20,6 +20,7 @@ package se.filledev.procosmetics.cosmetic.pet;
 import org.bukkit.Sound;
 import org.bukkit.entity.EntityType;
 import org.bukkit.inventory.ItemStack;
+import org.jetbrains.annotations.Nullable;
 import se.filledev.procosmetics.ProCosmeticsPlugin;
 import se.filledev.procosmetics.api.config.Config;
 import se.filledev.procosmetics.api.cosmetic.CosmeticRarity;
@@ -30,8 +31,6 @@ import se.filledev.procosmetics.api.cosmetic.registry.CosmeticCategory;
 import se.filledev.procosmetics.api.user.User;
 import se.filledev.procosmetics.cosmetic.CosmeticTypeImpl;
 import se.filledev.procosmetics.util.item.ItemBuilderImpl;
-
-import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 import java.util.function.Supplier;

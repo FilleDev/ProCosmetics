@@ -43,12 +43,12 @@ import se.filledev.procosmetics.api.treasure.loot.GeneratedLoot;
 import se.filledev.procosmetics.api.treasure.loot.LootEntry;
 import se.filledev.procosmetics.api.treasure.loot.LootTable;
 import se.filledev.procosmetics.api.user.User;
+import se.filledev.procosmetics.api.util.MetadataUtil;
 import se.filledev.procosmetics.api.util.structure.StructureData;
 import se.filledev.procosmetics.api.util.structure.type.BlockStructure;
 import se.filledev.procosmetics.util.FastMathUtil;
 import se.filledev.procosmetics.util.LocationUtil;
 import se.filledev.procosmetics.util.MathUtil;
-import se.filledev.procosmetics.api.util.MetadataUtil;
 import se.filledev.procosmetics.util.structure.type.BlockStructureImpl;
 
 import java.util.ArrayList;
