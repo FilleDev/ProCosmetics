@@ -29,7 +29,7 @@ jobs:
 
       - name: Restore Spigot
         id: spigot-cache
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: ~/.m2/repository/org/spigotmc
           key: spigot-${{ env.SPIGOT_VERSIONS }}
@@ -46,7 +46,7 @@ jobs:
       # Saved right away, so a failing build doesn't throw away the BuildTools run
       - name: Save Spigot
         if: steps.spigot-cache.outputs.cache-hit != 'true'
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: ~/.m2/repository/org/spigotmc
           key: spigot-${{ env.SPIGOT_VERSIONS }}
