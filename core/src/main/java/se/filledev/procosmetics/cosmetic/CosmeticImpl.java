@@ -91,7 +91,9 @@ public abstract class CosmeticImpl<T extends CosmeticType<T, B>,
         CosmeticCategory<T, B, ?> category = cosmeticType.getCategory();
 
         if (plugin.getWorldGuardManager() != null && !plugin.getWorldGuardManager().isCosmeticAllow(player, category)) {
-            user.sendMessage(user.translate("cosmetic.equip.deny.region"));
+            if (!silent) {
+                user.sendMessage(user.translate("cosmetic.equip.deny.region"));
+            }
             return;
         }
         if (!canEquip()) {
