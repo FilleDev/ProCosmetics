@@ -66,7 +66,9 @@ public class CommandBase implements CommandExecutor, TabCompleter {
             if (!simpleCommand.getCommand().equalsIgnoreCase(commandName)) {
                 continue;
             }
-            if (simpleCommand.getPermission() != null && !simpleCommand.getPermission().isEmpty() && !sender.hasPermission(simpleCommand.getPermission())) {
+            if (simpleCommand.getPermission() != null
+                    && !simpleCommand.getPermission().isEmpty()
+                    && !sender.hasPermission(simpleCommand.getPermission())) {
                 simpleCommand.audience(sender).sendMessage(simpleCommand.translator(sender).translate("player.not_permission"));
                 return true;
             }
@@ -81,7 +83,8 @@ public class CommandBase implements CommandExecutor, TabCompleter {
             SubCommand<? extends CommandSender> subResult = null;
 
             for (SubCommand<? extends CommandSender> subCommand : simpleCommand.getSubCommands()) {
-                if ((args.length > subCommand.getArgumentsSize() && subCommand.isEndless()) || (subCommand.getArgumentsSize() == args.length && subCommand.isMatch(args))) {
+                if ((args.length > subCommand.getArgumentsSize() && subCommand.isEndless())
+                        || (subCommand.getArgumentsSize() == args.length && subCommand.isMatch(args))) {
                     subResult = subCommand;
                     break;
                 }
@@ -90,7 +93,10 @@ public class CommandBase implements CommandExecutor, TabCompleter {
                 simpleCommand.middleMan(sender, args);
                 return true;
             }
-            if (!subResult.doesInheritPermission() && subResult.getPermission() != null && !sender.hasPermission(subResult.getPermission()) && !simpleCommand.getPermission().isEmpty()) {
+            if (!subResult.doesInheritPermission()
+                    && subResult.getPermission() != null
+                    && !subResult.getPermission().isEmpty()
+                    && !sender.hasPermission(subResult.getPermission())) {
                 subResult.audience(sender).sendMessage(subResult.translator(sender).translate("player.not_permission"));
                 return true;
             }
@@ -112,7 +118,9 @@ public class CommandBase implements CommandExecutor, TabCompleter {
             if (!simpleCommand.getCommand().equalsIgnoreCase(commandName)) {
                 continue;
             }
-            if (simpleCommand.getPermission() != null && !simpleCommand.getPermission().isEmpty() && !sender.hasPermission(simpleCommand.getPermission())) {
+            if (simpleCommand.getPermission() != null
+                    && !simpleCommand.getPermission().isEmpty()
+                    && !sender.hasPermission(simpleCommand.getPermission())) {
                 continue;
             }
             if (!simpleCommand.isConsole() && sender instanceof ConsoleCommandSender) {
@@ -132,7 +140,10 @@ public class CommandBase implements CommandExecutor, TabCompleter {
                 continue;
             }
             for (SubCommand<? extends CommandSender> subResult : subResults) {
-                if (!subResult.doesInheritPermission() && subResult.getPermission() != null && !sender.hasPermission(subResult.getPermission()) && !simpleCommand.getPermission().isEmpty()) {
+                if (!subResult.doesInheritPermission()
+                        && subResult.getPermission() != null
+                        && !subResult.getPermission().isEmpty()
+                        && !sender.hasPermission(subResult.getPermission())) {
                     continue;
                 }
                 if (!subResult.isConsole() && sender instanceof ConsoleCommandSender) {
