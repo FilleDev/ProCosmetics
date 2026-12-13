@@ -96,6 +96,7 @@ public class ProCosmeticsPlugin extends JavaPlugin implements ProCosmetics {
     private RedisManager redisManager;
     private Database database;
     private WorldGuardManager worldGuardManager;
+    private Metrics metrics;
 
     @Override
     public void onLoad() {
@@ -187,6 +188,11 @@ public class ProCosmeticsPlugin extends JavaPlugin implements ProCosmetics {
             redisManager.shutdown();
         }
 
+        if (metrics != null) {
+            metrics.shutdown();
+            metrics = null;
+        }
+
         for (User user : userManager.getAllConnected()) {
             user.clearAllCosmetics(true, false);
         }
@@ -273,7 +279,7 @@ public class ProCosmeticsPlugin extends JavaPlugin implements ProCosmetics {
         Config config = configManager.getMainConfig();
 
         if (config.getBoolean("settings.enable_metrics")) {
-            Metrics metrics = new Metrics(this, 6408);
+            metrics = new Metrics(this, 6408);
             metrics.addCustomChart(new SimplePie("database", () -> database.getType()));
             metrics.addCustomChart(new SimplePie("economy", () -> economyManager.getType().getName()));
             metrics.addCustomChart(new SimplePie("world-guard", () -> worldGuardManager != null ? "Yes" : "No"));
