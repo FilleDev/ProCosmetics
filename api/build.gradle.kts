@@ -5,7 +5,7 @@ plugins {
 }
 
 group = "se.filledev"
-version = "2.0.1"
+version = "2.0.2"
 
 tasks.withType<JavaCompile>().configureEach {
     options.encoding = "UTF-8"
