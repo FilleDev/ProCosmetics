@@ -29,7 +29,7 @@ dependencies {
     compileOnly("org.xerial:sqlite-jdbc:3.55.0.0") // Included in Spigot
 
     implementation("net.kyori:adventure-api:4.26.1")
-    implementation("net.kyori:adventure-text-minimessage:4.26.1")
+    implementation("net.kyori:adventure-text-minimessage:5.2.0")
     implementation("net.kyori:adventure-text-serializer-json:4.26.1")
     implementation("net.kyori:adventure-text-serializer-gson:4.26.1")
     implementation("net.kyori:adventure-text-serializer-legacy:4.26.1")
