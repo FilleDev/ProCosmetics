@@ -86,7 +86,14 @@ public interface MetadataUtil {
      */
     enum MetadataType {
 
+        /**
+         * An entity spawned by the plugin.
+         */
         ENTITY("PROCOSMETICS_ENTITY"),
+
+        /**
+         * A block placed by the plugin.
+         */
         BLOCK("PROCOSMETICS_BLOCK");
 
         private final String key;
