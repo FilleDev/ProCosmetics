@@ -89,8 +89,8 @@ public class PostgresqlDatabase extends SQLDatabase {
 
     @Override
     protected String getAddGadgetAmmo() {
-        return "INSERT INTO %s (player_id, gadget, amount) VALUES (?, ?, ?) " +
-                "ON CONFLICT (player_id, gadget) DO UPDATE SET amount = %s.amount + EXCLUDED.amount;";
+        return "INSERT INTO %1$s (player_id, gadget, amount) VALUES (?, ?, ?) " +
+                "ON CONFLICT (player_id, gadget) DO UPDATE SET amount = %1$s.amount + EXCLUDED.amount;";
     }
 
     @Override
@@ -101,8 +101,8 @@ public class PostgresqlDatabase extends SQLDatabase {
 
     @Override
     protected String getAddTreasureChests() {
-        return "INSERT INTO %s (player_id, treasure_chest, amount) VALUES (?, ?, ?) " +
-                "ON CONFLICT (player_id, treasure_chest) DO UPDATE SET amount = %s.amount + EXCLUDED.amount;";
+        return "INSERT INTO %1$s (player_id, treasure_chest, amount) VALUES (?, ?, ?) " +
+                "ON CONFLICT (player_id, treasure_chest) DO UPDATE SET amount = %1$s.amount + EXCLUDED.amount;";
     }
 
     @Override
