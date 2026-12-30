@@ -33,7 +33,7 @@ public abstract class FlyableMorph implements MorphBehavior {
 
     @Override
     public void onEquip(CosmeticContext<MorphType> context) {
-        flyable = context.getType().getCategory().getConfig().getBoolean("morphs.settings.flyable");
+        flyable = context.getType().getCategory().getConfig().getBoolean("flyable");
 
         if (flyable) {
             Player player = context.getPlayer();
