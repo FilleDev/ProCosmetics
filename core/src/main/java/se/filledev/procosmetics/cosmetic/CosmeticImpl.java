@@ -156,7 +156,7 @@ public abstract class CosmeticImpl<T extends CosmeticType<T, B>,
                     Placeholder.unparsed("cosmetic", cosmeticType.getName(user))
             ));
         }
-        plugin.getServer().getPluginManager().callEvent(new PlayerUnequipCosmeticEvent(plugin, player, cosmeticType));
+        plugin.getServer().getPluginManager().callEvent(new PlayerUnequipCosmeticEvent(plugin, user, player, cosmeticType));
         equipped = false;
 
         if (saveToDatabase) {

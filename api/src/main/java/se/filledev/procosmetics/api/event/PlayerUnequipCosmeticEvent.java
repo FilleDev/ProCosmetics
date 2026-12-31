@@ -22,6 +22,7 @@ import org.bukkit.event.HandlerList;
 import org.jetbrains.annotations.NotNull;
 import se.filledev.procosmetics.api.ProCosmetics;
 import se.filledev.procosmetics.api.cosmetic.CosmeticType;
+import se.filledev.procosmetics.api.user.User;
 
 /**
  * Called when a player unequips a cosmetic.
@@ -30,6 +31,7 @@ public class PlayerUnequipCosmeticEvent extends ProCosmeticsEvent {
 
     private static final HandlerList HANDLER_LIST = new HandlerList();
 
+    private final User user;
     private final Player player;
     private final CosmeticType<?, ?> cosmeticType;
 
@@ -37,13 +39,24 @@ public class PlayerUnequipCosmeticEvent extends ProCosmeticsEvent {
      * Constructs a new PlayerUnequipCosmeticEvent.
      *
      * @param plugin       the ProCosmetics plugin instance
+     * @param user         the user who unequipped the cosmetic
      * @param player       the player who unequipped the cosmetic
      * @param cosmeticType the type of cosmetic that was unequipped
      */
-    public PlayerUnequipCosmeticEvent(ProCosmetics plugin, Player player, CosmeticType<?, ?> cosmeticType) {
+    public PlayerUnequipCosmeticEvent(ProCosmetics plugin, User user, Player player, CosmeticType<?, ?> cosmeticType) {
         super(plugin);
+        this.user = user;
         this.player = player;
         this.cosmeticType = cosmeticType;
+    }
+
+    /**
+     * Gets the user for this event.
+     *
+     * @return the {@link User} instance
+     */
+    public User getUser() {
+        return user;
     }
 
     /**
