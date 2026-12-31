@@ -28,6 +28,7 @@ import org.jetbrains.annotations.Nullable;
 import se.filledev.procosmetics.api.cosmetic.CosmeticContext;
 import se.filledev.procosmetics.api.cosmetic.gadget.GadgetBehavior;
 import se.filledev.procosmetics.api.cosmetic.gadget.GadgetType;
+import se.filledev.procosmetics.api.util.MetadataUtil;
 import se.filledev.procosmetics.util.FastMathUtil;
 import se.filledev.procosmetics.util.LocationUtil;
 import se.filledev.procosmetics.util.MathUtil;
@@ -92,6 +93,7 @@ public class ParkourSpiral implements GadgetBehavior {
         step = 0;
 
         for (Block block : blocksToRemove) {
+            MetadataUtil.removeCustomBlock(block);
             block.setType(Material.AIR);
         }
         blocksToRemove.clear();
@@ -147,6 +149,7 @@ public class ParkourSpiral implements GadgetBehavior {
         blocksToRemove.add(block);
 
         block.setType(Materials.CONCRETE.get(i % Materials.CONCRETE.size()));
+        MetadataUtil.setCustomBlock(block);
         currentLocation = nextLocation.add(0.0d, 1.0d, 0.0d);
     }
 
@@ -154,6 +157,7 @@ public class ParkourSpiral implements GadgetBehavior {
         if (blocksToRemove.size() > 1) {
             Block block = blocksToRemove.removeFirst();
 
+            MetadataUtil.removeCustomBlock(block);
             block.getWorld().playEffect(block.getLocation(), Effect.STEP_SOUND, block.getType());
             block.setType(Material.AIR);
         }
