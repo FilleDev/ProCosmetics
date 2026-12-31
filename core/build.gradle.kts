@@ -43,7 +43,7 @@ dependencies {
     library("net.kyori:adventure-text-serializer-json:4.26.1")
     library("net.kyori:adventure-text-serializer-gson:4.26.1")
     library("net.kyori:adventure-text-serializer-legacy:4.26.1")
-    library("net.kyori:adventure-text-serializer-plain:4.26.1")
+    library("net.kyori:adventure-text-serializer-plain:5.2.0")
 
     // Plugin hooks
     compileOnly("me.clip:placeholderapi:2.12.2")
