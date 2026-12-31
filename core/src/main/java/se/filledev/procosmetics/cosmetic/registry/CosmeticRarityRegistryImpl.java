@@ -47,6 +47,7 @@ public class CosmeticRarityRegistryImpl implements CosmeticRarityRegistry {
     @Override
     public void load() {
         rarities.clear();
+        sortedRarities.clear();
         fallbackRarity = null;
 
         Config config = plugin.getConfigManager().register("rarities");
@@ -95,9 +96,15 @@ public class CosmeticRarityRegistryImpl implements CosmeticRarityRegistry {
 
     @Override
     public void register(CosmeticRarity rarity) {
-        rarities.put(rarity.getKey().toLowerCase(), rarity);
+        CosmeticRarity previous = rarities.put(rarity.getKey().toLowerCase(), rarity);
 
-        sortedRarities.remove(rarity);
+        if (previous != null) {
+            sortedRarities.remove(previous);
+
+            if (previous == fallbackRarity) {
+                fallbackRarity = rarity;
+            }
+        }
         sortedRarities.add(rarity);
         sortedRarities.sort(Comparator.comparingInt(CosmeticRarity::getPriority));
     }
