@@ -35,6 +35,8 @@ import java.util.List;
 
 public class TreasureChestPlatformImpl implements TreasureChestPlatform {
 
+    public static final int CHEST_AMOUNT = 8;
+
     private static final List<Material> CHEST_TYPES = List.of(
             Material.CHEST,
             Material.TRAPPED_CHEST,

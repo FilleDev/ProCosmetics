@@ -73,6 +73,7 @@ public class LovelySheep extends BlockTrailBehavior {
                     }
                     case PURPLE: {
                         sheep.setColor(DyeColor.MAGENTA);
+                        break;
                     }
                     case null:
                     default: {

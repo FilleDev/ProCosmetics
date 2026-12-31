@@ -180,7 +180,7 @@ public class MorphImpl extends CosmeticImpl<MorphType, MorphBehavior> implements
                 cooldown = false;
                 player.playSound(location, Sound.BLOCK_NOTE_BLOCK_PLING, 0.5f, 2.0f);
             }
-        }, (long) time * 20L);
+        }, Math.round(time * 20.0d));
     }
 
     public boolean isCooldown() {

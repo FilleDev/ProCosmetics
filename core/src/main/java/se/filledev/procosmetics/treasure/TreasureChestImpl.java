@@ -84,7 +84,7 @@ public class TreasureChestImpl implements TreasureChest {
         purchasable = config.getBoolean(path + ".purchasable.enabled");
         purchasePermission = "procosmetics.purchase.treasure_chest." + key;
         cost = Math.max(0, config.getInt(path + ".purchasable.cost"));
-        chestsToOpen = Math.max(1, config.getInt(path + ".chests_to_open"));
+        chestsToOpen = Math.clamp(config.getInt(path + ".chests_to_open"), 1, TreasureChestPlatformImpl.CHEST_AMOUNT);
         animationFactory = plugin.getTreasureChestAnimationRegistry().get(config.getString(path + ".chest_animation"));
         openingBroadcast = config.getBoolean(path + ".opening_broadcast");
         itemBuilder = new ItemBuilderImpl(config, path);

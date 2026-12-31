@@ -372,10 +372,12 @@ public abstract class TreasureChestAnimationImpl extends BukkitRunnable implemen
             return;
         }
 
-        if (user.getUniqueId().equals(event.getPlayer().getUniqueId())
-                && platform.getChestLocations().contains(LocationUtil.center(block.getLocation()))) {
-            event.setCancelled(true);
+        if (!platform.getChestLocations().contains(LocationUtil.center(block.getLocation()))) {
+            return;
+        }
+        event.setCancelled(true);
 
+        if (user.getUniqueId().equals(event.getPlayer().getUniqueId())) {
             openChest(block);
         }
     }

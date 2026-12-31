@@ -23,8 +23,8 @@ rarities:
       detonations: 0
       tick_interval: 3
       type: BURST
-      color: 999999
-      fade: 555555
+      color: "#999999"
+      fade: "#555555"
       flicker: false
       trail: false
   uncommon:

@@ -87,11 +87,12 @@ public class CoinPartyBomb implements GadgetBehavior, Listener {
         Player player = context.getPlayer();
 
         if (context.getType().hasPurchasableAmmo()) {
-            long totalValue = pickupReward * (context.getType().getDurationTicks() / DROP_INTERVAL);
+            long valuePerUse = pickupReward * (context.getType().getDurationTicks() / DROP_INTERVAL);
+            long valuePerPurchase = valuePerUse * context.getType().getAmmoPurchaseAmount();
 
-            if (totalValue > context.getType().getAmmoCost()) {
+            if (valuePerPurchase > context.getType().getAmmoCost()) {
                 context.getUser().sendMessage(Component.text("This gadget is misconfigured and cannot be used. " +
-                        "The coin rewards exceed the ammo cost. Please contact a server administrator.", NamedTextColor.RED));
+                        "The coin rewards from one ammo purchase exceed its cost. Please contact a server administrator.", NamedTextColor.RED));
                 return InteractionResult.fail();
             }
         }

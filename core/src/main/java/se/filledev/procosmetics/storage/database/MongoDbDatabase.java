@@ -17,6 +17,7 @@
  */
 package se.filledev.procosmetics.storage.database;
 
+import com.mongodb.ConnectionString;
 import com.mongodb.client.MongoClient;
 import com.mongodb.client.MongoClients;
 import com.mongodb.client.MongoCollection;
@@ -53,15 +54,14 @@ public class MongoDbDatabase extends DatabaseImpl {
         super(plugin);
 
         Config config = plugin.getConfigManager().getMainConfig();
-        String uri = config.getString("storage.mongodb.uri");
+        ConnectionString connectionString = new ConnectionString(config.getString("storage.mongodb.uri"));
         String collectionPrefix = config.getString("storage.mongodb.collection_prefix");
 
-        this.mongoClient = MongoClients.create(uri);
+        this.mongoClient = MongoClients.create(connectionString);
 
-        // Extract database name from URI or use default
-        String databaseName = extractDatabaseFromUri(uri);
+        String databaseName = connectionString.getDatabase();
         if (databaseName == null || databaseName.isEmpty()) {
-            databaseName = config.getString("storage.mongodb.database");
+            databaseName = collectionPrefix;
         }
 
         try {
@@ -81,29 +81,6 @@ public class MongoDbDatabase extends DatabaseImpl {
         } catch (Exception e) {
             plugin.getLogger().log(Level.SEVERE, "Failed to initialize MongoDB collections.", e);
         }
-    }
-
-    private String extractDatabaseFromUri(String uri) {
-        try {
-            // MongoDB URI format: mongodb://[username:password@]host[:port]/[database][?options]
-            int slashIndex = uri.indexOf("/", "mongodb://".length());
-
-            if (slashIndex != -1) {
-                int questionIndex = uri.indexOf("?", slashIndex);
-                String dbName;
-
-                if (questionIndex != -1) {
-                    dbName = uri.substring(slashIndex + 1, questionIndex);
-                } else {
-                    dbName = uri.substring(slashIndex + 1);
-                }
-                // Return null if database name is empty or just whitespace
-                return dbName.trim().isEmpty() ? null : dbName;
-            }
-        } catch (IndexOutOfBoundsException e) {
-            plugin.getLogger().log(Level.WARNING, "Failed to extract database name from URI", e);
-        }
-        return null;
     }
 
     private void createIndexes() {
