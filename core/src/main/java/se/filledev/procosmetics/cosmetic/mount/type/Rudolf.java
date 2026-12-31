@@ -133,6 +133,7 @@ public class Rudolf implements MountBehavior {
     @Override
     public void onUnequip(CosmeticContext<MountType> context) {
         tracker.destroy();
+        displayEntities.clear();
     }
 
     private void spawnDisplayEntity(CosmeticContext<MountType> context,
