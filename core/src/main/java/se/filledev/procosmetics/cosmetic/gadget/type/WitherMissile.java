@@ -33,7 +33,7 @@ import org.jetbrains.annotations.Nullable;
 import se.filledev.procosmetics.api.cosmetic.CosmeticContext;
 import se.filledev.procosmetics.api.cosmetic.gadget.GadgetBehavior;
 import se.filledev.procosmetics.api.cosmetic.gadget.GadgetType;
-import se.filledev.procosmetics.util.MetadataUtil;
+import se.filledev.procosmetics.api.util.MetadataUtil;
 
 public class WitherMissile implements GadgetBehavior, Listener {
 

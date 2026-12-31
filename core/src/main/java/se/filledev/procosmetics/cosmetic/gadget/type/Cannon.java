@@ -25,15 +25,14 @@ import org.bukkit.entity.Entity;
 import org.bukkit.entity.Fireball;
 import org.bukkit.event.block.Action;
 import org.bukkit.util.Vector;
+import org.jetbrains.annotations.Nullable;
 import se.filledev.procosmetics.api.cosmetic.CosmeticContext;
 import se.filledev.procosmetics.api.cosmetic.gadget.GadgetBehavior;
 import se.filledev.procosmetics.api.cosmetic.gadget.GadgetType;
+import se.filledev.procosmetics.api.util.MetadataUtil;
 import se.filledev.procosmetics.api.util.structure.type.BlockDisplayStructure;
 import se.filledev.procosmetics.util.MathUtil;
-import se.filledev.procosmetics.util.MetadataUtil;
 import se.filledev.procosmetics.util.structure.type.BlockDisplayStructureImpl;
-
-import org.jetbrains.annotations.Nullable;
 
 public class Cannon implements GadgetBehavior {
 

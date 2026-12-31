@@ -251,7 +251,7 @@ public abstract class CosmeticTypeImpl<T extends CosmeticType<T, B>,
 
             this.enabled = config.getBoolean(path + "enabled");
             this.purchasable = config.getBoolean(path + "purchasable.enabled");
-            this.cost = config.getInt(path + "purchasable.cost");
+            this.cost = Math.max(0, config.getInt(path + "purchasable.cost"));
             this.rarity = PLUGIN.getCosmeticRarityRegistry().getSafely(config.getString(path + "rarity"));
             this.itemStack = new ItemBuilderImpl(config, path).getItemStack();
             this.treasureChests = config.getStringList(path + "treasure_chests");
@@ -285,7 +285,7 @@ public abstract class CosmeticTypeImpl<T extends CosmeticType<T, B>,
 
         @Override
         public S cost(int cost) {
-            this.cost = cost;
+            this.cost = Math.max(0, cost);
             return self();
         }
 

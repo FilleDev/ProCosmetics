@@ -49,7 +49,7 @@ public class Ghost implements MiniatureBehavior {
 
     @Override
     public void onUpdate(CosmeticContext<MiniatureType> context, NMSEntity nmsEntity, int tick) {
-        nmsEntity.getPreviousLocation().getWorld().spawnParticle(Particle.ITEM_SNOWBALL,
+        nmsEntity.getPreviousLocation().getWorld().spawnParticle(Particle.SNOWFLAKE,
                 nmsEntity.getPreviousLocation().add(0.0d, 0.3d, 0.0d),
                 1,
                 0.0d,

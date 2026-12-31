@@ -35,10 +35,10 @@ import se.filledev.procosmetics.api.cosmetic.pet.PetType;
 import se.filledev.procosmetics.api.event.CosmeticEntitySpawnEvent;
 import se.filledev.procosmetics.api.nms.NMSEntity;
 import se.filledev.procosmetics.api.user.User;
+import se.filledev.procosmetics.api.util.MetadataUtil;
 import se.filledev.procosmetics.cosmetic.CosmeticImpl;
 import se.filledev.procosmetics.nms.NMSEntityImpl;
 import se.filledev.procosmetics.util.MathUtil;
-import se.filledev.procosmetics.util.MetadataUtil;
 
 public class PetImpl extends CosmeticImpl<PetType, PetBehavior> implements Pet {
 

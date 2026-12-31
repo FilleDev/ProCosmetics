@@ -94,6 +94,13 @@ public class Unicorn extends BlockTrailBehavior {
             horse.setTamed(true);
             horse.getInventory().setSaddle(SADDLE_ITEM);
         }
+    }
+
+    // addPassenger must be called after the horse has spawned. If the packet entities are
+    // added as passengers during setupEntity, the server adds them to the world together
+    // with the horse, turning them into real entities that are saved to the world.
+    @Override
+    public void postSetupEntity(CosmeticContext<MountType> context, Entity entity, NMSEntity nmsEntity) {
         horn = context.getPlugin().getNMSManager().createEntity(entity.getWorld(), EntityType.ITEM_DISPLAY);
 
         if (horn.getBukkitEntity() instanceof ItemDisplay itemDisplay) {

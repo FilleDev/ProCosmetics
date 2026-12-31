@@ -5,7 +5,7 @@ plugins {
 }
 
 group = "se.filledev"
-version = "2.0.1"
+version = "2.0.2"
 
 tasks.withType<JavaCompile>().configureEach {
     options.encoding = "UTF-8"
@@ -17,11 +17,11 @@ repositories {
 
 dependencies {
     // Spigot API
-    compileOnly("org.spigotmc:spigot-api:26.2-R0.1-SNAPSHOT")
+    compileOnly("org.spigotmc:spigot-api:26.4-R0.1-SNAPSHOT")
 
     compileOnlyApi("net.kyori:adventure-api:4.26.1")
     compileOnlyApi("net.kyori:adventure-text-minimessage:4.26.1")
-    compileOnlyApi("it.unimi.dsi:fastutil:8.5.18")
+    compileOnlyApi("it.unimi.dsi:fastutil:8.5.19")
 
     // Annotations
     compileOnlyApi("org.jetbrains:annotations:26.1.0")
@@ -37,8 +37,8 @@ publishing {
             url = uri("https://repo.filledev.se/releases")
 
             credentials {
-                username = providers.gradleProperty("reposiliteUsername").get()
-                password = providers.gradleProperty("reposiliteToken").get()
+                username = providers.gradleProperty("reposiliteUsername").orNull
+                password = providers.gradleProperty("reposiliteToken").orNull
             }
         }
     }

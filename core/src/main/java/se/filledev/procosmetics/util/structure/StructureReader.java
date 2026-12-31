@@ -24,9 +24,8 @@ import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.block.data.BlockData;
 import org.bukkit.util.Vector;
-import se.filledev.procosmetics.ProCosmeticsPlugin;
-
 import org.jetbrains.annotations.Nullable;
+import se.filledev.procosmetics.ProCosmeticsPlugin;
 
 import java.io.File;
 import java.io.FileReader;

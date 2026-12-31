@@ -67,7 +67,7 @@ public class Bunny implements MiniatureBehavior {
                                             MathUtil.randomRangeInt(0, 255),
                                             MathUtil.randomRangeInt(0, 255)
                                     ),
-                                    0.0f
+                                    1.0f
                             )
                     )
             );

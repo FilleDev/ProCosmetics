@@ -47,7 +47,7 @@ public class UserImpl implements User {
     private final ProCosmetics plugin;
     private final int databaseId;
     private final UUID uuid;
-    private final String name;
+    private String name;
     private String locale;
     private boolean moving;
     private final Location lastLocation = new Location(null, 0.0d, 0.0d, 0.0d, 0.0f, 0.0f);
@@ -155,6 +155,10 @@ public class UserImpl implements User {
     @Override
     public String getName() {
         return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
     }
 
     @Override

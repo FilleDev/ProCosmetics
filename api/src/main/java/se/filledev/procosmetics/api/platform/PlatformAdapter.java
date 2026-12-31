@@ -23,9 +23,12 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.TextDisplay;
+import org.bukkit.event.Listener;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.meta.ItemMeta;
+import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.Nullable;
+import se.filledev.procosmetics.api.ProCosmetics;
 
 import java.util.List;
 
@@ -112,4 +115,15 @@ public interface PlatformAdapter {
      * @return the created inventory
      */
     Inventory createInventory(Player player, int rows, Component title);
+
+    /**
+     * Creates the platform-specific listeners.
+     *
+     * @param plugin the ProCosmetics instance
+     * @return the listeners to register, empty by default
+     */
+    @ApiStatus.Internal
+    default List<Listener> createListeners(ProCosmetics plugin) {
+        return List.of();
+    }
 }

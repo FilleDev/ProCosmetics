@@ -42,7 +42,7 @@ import se.filledev.procosmetics.api.cosmetic.mount.MountBehavior;
 import se.filledev.procosmetics.api.cosmetic.mount.MountType;
 import se.filledev.procosmetics.api.nms.NMSEntity;
 import se.filledev.procosmetics.api.user.User;
-import se.filledev.procosmetics.util.MetadataUtil;
+import se.filledev.procosmetics.api.util.MetadataUtil;
 import se.filledev.procosmetics.util.material.Materials;
 
 import java.util.ArrayList;

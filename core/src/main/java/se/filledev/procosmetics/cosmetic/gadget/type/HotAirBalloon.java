@@ -31,8 +31,8 @@ import se.filledev.procosmetics.api.cosmetic.CosmeticContext;
 import se.filledev.procosmetics.api.cosmetic.gadget.GadgetBehavior;
 import se.filledev.procosmetics.api.cosmetic.gadget.GadgetType;
 import se.filledev.procosmetics.api.nms.NMSEntity;
+import se.filledev.procosmetics.api.util.MetadataUtil;
 import se.filledev.procosmetics.api.util.structure.type.ParentBlockDisplayStructure;
-import se.filledev.procosmetics.util.MetadataUtil;
 import se.filledev.procosmetics.util.structure.type.ParentBlockDisplayStructureImpl;
 
 public class HotAirBalloon implements GadgetBehavior {

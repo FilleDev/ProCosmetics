@@ -99,6 +99,7 @@ public class ProCosmeticsPlugin extends JavaPlugin implements ProCosmetics {
     private RedisManager redisManager;
     private Database database;
     private WorldGuardManager worldGuardManager;
+    private Metrics metrics;
 
     @Override
     public void onLoad() {
@@ -112,6 +113,8 @@ public class ProCosmeticsPlugin extends JavaPlugin implements ProCosmetics {
             return;
         }
         logger.info("Initializing...");
+
+        ProCosmeticsProvider.register(this);
 
         ResourceExporter.export(this);
 
@@ -158,7 +161,6 @@ public class ProCosmeticsPlugin extends JavaPlugin implements ProCosmetics {
         if (redisManager != null) {
             redisManager.registerChannels();
         }
-        ProCosmeticsProvider.register(this);
 
         logger.info("Initialized!");
     }
@@ -178,6 +180,7 @@ public class ProCosmeticsPlugin extends JavaPlugin implements ProCosmetics {
                 new InventoryListener(),
                 new PlayerListener(this)
         );
+        registerListeners(platformAdapter.createListeners(this).toArray(Listener[]::new));
     }
 
     @Override
@@ -186,8 +189,15 @@ public class ProCosmeticsPlugin extends JavaPlugin implements ProCosmetics {
             LogUtil.printUnsupported();
             return;
         }
+        menuManager.closeAll();
+
         if (redisManager != null) {
             redisManager.shutdown();
+        }
+
+        if (metrics != null) {
+            metrics.shutdown();
+            metrics = null;
         }
 
         for (User user : userManager.getAllConnected()) {
@@ -275,7 +285,7 @@ public class ProCosmeticsPlugin extends JavaPlugin implements ProCosmetics {
         Config config = configManager.getMainConfig();
 
         if (config.getBoolean("settings.enable_metrics")) {
-            Metrics metrics = new Metrics(this, 6408);
+            metrics = new Metrics(this, 6408);
             metrics.addCustomChart(new SimplePie("database", () -> database.getType()));
             metrics.addCustomChart(new SimplePie("economy", () -> economyManager.getType().getName()));
             metrics.addCustomChart(new SimplePie("world-guard", () -> worldGuardManager != null ? "Yes" : "No"));
@@ -286,7 +296,7 @@ public class ProCosmeticsPlugin extends JavaPlugin implements ProCosmetics {
         if (configManager.getMainConfig().getBoolean("settings.check_updates")) {
             ayncExecutor.execute(() -> {
                 try {
-                    URLConnection urlConnection = URI.create("https://api.spigotmc.org/legacy/update.php?resource=49106").toURL().openConnection();
+                    URLConnection urlConnection = URI.create("https://api.spigotmc.org/legacy/update.php?resource=137754").toURL().openConnection();
                     urlConnection.setConnectTimeout(1000);
 
                     try (BufferedReader reader = new BufferedReader(new InputStreamReader(urlConnection.getInputStream()))) {
@@ -294,7 +304,8 @@ public class ProCosmeticsPlugin extends JavaPlugin implements ProCosmetics {
                         String line = reader.readLine();
 
                         if (!line.equalsIgnoreCase(version)) {
-                            getLogger().log(Level.INFO, "There is a newer version available for " + getName() + ". Currently running " + version + " and the latest release is " + line + ".");
+                            getLogger().log(Level.INFO, "There is a newer version available for " + getName()
+                                    + ". Currently running " + version + " and the latest release is " + line + ".");
                         }
                     }
                 } catch (IOException e) {

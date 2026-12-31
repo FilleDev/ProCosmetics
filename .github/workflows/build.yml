@@ -1,0 +1,109 @@
+name: Build
+
+on:
+  push:
+    branches: [ master ]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      # Reads every org.spigotmc:spigot:<version>-R0.1-SNAPSHOT from the build files
+      - name: Detect Spigot versions
+        id: spigot
+        run: |
+          versions=$(grep -hoE 'org\.spigotmc:spigot:[^"]+-R0\.1-SNAPSHOT' -- */build.gradle.kts \
+            | sed -E 's/org\.spigotmc:spigot:(.+)-R0\.1-SNAPSHOT/\1/' \
+            | sort -uV | xargs)
+          if [ -z "$versions" ]; then
+            echo "No Spigot versions found in the build files" >&2
+            exit 1
+          fi
+          echo "Spigot versions: $versions"
+          echo "versions=$versions" >> "$GITHUB_OUTPUT"
+          echo "cache-key=spigot-${versions// /-}" >> "$GITHUB_OUTPUT"
+
+      - name: Set up Java 25
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 25
+
+      - name: Restore Spigot
+        id: spigot-cache
+        uses: actions/cache/restore@v6
+        with:
+          path: |
+            ~/.m2/repository/org/spigotmc
+            ~/spigot-servers
+          key: ${{ steps.spigot.outputs.cache-key }}
+          # Falls back to an older cache, so only newly added versions need building
+          restore-keys: spigot-
+
+      - name: Build Spigot with BuildTools
+        if: steps.spigot-cache.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p buildtools ~/spigot-servers && cd buildtools
+          curl -fsSL -o BuildTools.jar https://hub.spigotmc.org/jenkins/job/BuildTools/lastSuccessfulBuild/artifact/target/BuildTools.jar
+          for version in ${{ steps.spigot.outputs.versions }}; do
+            if [ -f ~/.m2/repository/org/spigotmc/spigot/$version-R0.1-SNAPSHOT/spigot-$version-R0.1-SNAPSHOT.jar ] \
+              && [ -f ~/spigot-servers/spigot-$version.jar ]; then
+              echo "Spigot $version is already cached, skipping"
+              continue
+            fi
+            java -jar BuildTools.jar --rev "$version"
+            # Keep the runnable server jar
+            cp "spigot-$version.jar" ~/spigot-servers/
+          done
+
+      # Saved right away, so a failing build doesn't throw away the BuildTools run
+      - name: Save Spigot
+        if: steps.spigot-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: |
+            ~/.m2/repository/org/spigotmc
+            ~/spigot-servers
+          key: ${{ steps.spigot.outputs.cache-key }}
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v6
+
+      - name: Check formatting
+        run: ./gradlew spotlessCheck
+
+      - name: Build
+        run: ./gradlew build
+
+      - name: Smoke test on Paper and Spigot
+        run: |
+          jars=(build/libs/ProCosmetics-*.jar)
+          jar="${jars[0]}"
+          status=0
+          for version in ${{ steps.spigot.outputs.versions }}; do
+            echo "::group::Paper $version"
+            bash .github/scripts/smoke-test.sh paper "$version" "$jar" || status=1
+            echo "::endgroup::"
+
+            echo "::group::Spigot $version"
+            bash .github/scripts/smoke-test.sh spigot "$version" "$jar" ~/spigot-servers/spigot-"$version".jar || status=1
+            echo "::endgroup::"
+          done
+          exit $status
+
+      - name: Upload server logs
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: smoke-test-logs
+          path: smoke-test/*/server.log
+          if-no-files-found: ignore

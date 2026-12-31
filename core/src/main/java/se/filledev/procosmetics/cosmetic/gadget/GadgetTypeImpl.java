@@ -20,6 +20,7 @@ package se.filledev.procosmetics.cosmetic.gadget;
 import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
 import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
 import org.bukkit.inventory.ItemStack;
+import org.jetbrains.annotations.Nullable;
 import se.filledev.procosmetics.ProCosmeticsPlugin;
 import se.filledev.procosmetics.api.config.Config;
 import se.filledev.procosmetics.api.cosmetic.CosmeticRarity;
@@ -33,8 +34,6 @@ import se.filledev.procosmetics.api.util.structure.StructureData;
 import se.filledev.procosmetics.cosmetic.CosmeticTypeImpl;
 import se.filledev.procosmetics.treasure.loot.number.RangedIntProviderImpl;
 import se.filledev.procosmetics.util.structure.StructureReader;
-
-import org.jetbrains.annotations.Nullable;
 
 import java.util.HashMap;
 import java.util.List;

@@ -3,12 +3,12 @@ import org.apache.tools.ant.filters.ReplaceTokens
 
 plugins {
     java
-    id("com.gradleup.shadow") version "9.4.3"
-    id("com.diffplug.spotless") version "8.9.0"
+    id("com.gradleup.shadow") version "9.6.1"
+    id("com.diffplug.spotless") version "8.12.0"
 }
 
 group = "se.filledev"
-version = "2.0.9"
+version = "2.1.0"
 
 java {
     toolchain {
@@ -22,9 +22,20 @@ tasks.withType<JavaCompile>().configureEach {
 
 tasks.processResources {
     val projectVersion = project.version
+    // The libraries in plugin.yml that the server downloads, taken from the core module
+    val libraries = provider {
+        project(":core").configurations.getByName("library").dependencies
+            .joinToString("\n") { "  - ${it.group}:${it.name}:${it.version}" }
+    }
     inputs.property("version", projectVersion)
+    inputs.property("libraries", libraries)
     filesMatching("**/plugin.yml") {
-        filter<ReplaceTokens>("tokens" to mapOf("VERSION" to projectVersion.toString()))
+        filter<ReplaceTokens>(
+            "tokens" to mapOf(
+                "VERSION" to projectVersion.toString(),
+                "LIBRARIES" to libraries.get()
+            )
+        )
     }
 }
 
@@ -32,17 +43,8 @@ tasks.processResources {
 tasks.named<ShadowJar>("shadowJar") {
     archiveClassifier.set("")
 
-    // Relocate libs that are not exposed in the API module
-    val basePackage = "se.filledev.procosmetics.libs"
-
-    val relocations = mapOf(
-        "dev.dejvokep.boostedyaml" to "boostedyaml",
-        "com.zaxxer.hikari" to "hikari",
-        "com.mongodb" to "mongodb",
-        "redis.clients" to "jedis",
-        "org.bstats" to "bstats"
-    )
-    relocations.forEach { (from, to) -> relocate(from, "$basePackage.$to") }
+    // bStats refuses to start unless it is relocated
+    relocate("org.bstats", "se.filledev.procosmetics.libs.bstats")
 }
 
 // Make build depend on shadowJar instead of jar
@@ -81,7 +83,7 @@ subprojects {
         maven("https://hub.spigotmc.org/nexus/content/repositories/snapshots/")
 
         // Paper
-        maven("https://papermc.io/repo/maven-public/")
+        maven("https://repo.papermc.io/repository/maven-public/")
     }
     val javaVersion = findProperty("javaVersion")?.toString()?.toIntOrNull() ?: 25
 
@@ -102,9 +104,10 @@ subprojects {
             target("src/**/*.java")
             trimTrailingWhitespace()
             endWithNewline()
-            //removeUnusedImports()
+            removeUnusedImports()
+            importOrder("", "javax|java", "\\#")
             //palantirJavaFormat("2.81.0").style("GOOGLE").formatJavadoc(true)
-            licenseHeaderFile(rootProject.file("/config/spotless/license-header.txt"), "package ")
+            licenseHeaderFile(rootProject.file("config/spotless/license-header.txt"), "package ")
                 .updateYearWithLatest(true)
         }
     }

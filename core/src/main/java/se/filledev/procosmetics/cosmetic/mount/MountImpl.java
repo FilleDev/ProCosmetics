@@ -38,8 +38,8 @@ import se.filledev.procosmetics.api.cosmetic.mount.MountType;
 import se.filledev.procosmetics.api.event.CosmeticEntitySpawnEvent;
 import se.filledev.procosmetics.api.nms.NMSEntity;
 import se.filledev.procosmetics.api.user.User;
+import se.filledev.procosmetics.api.util.MetadataUtil;
 import se.filledev.procosmetics.cosmetic.CosmeticImpl;
-import se.filledev.procosmetics.util.MetadataUtil;
 
 public class MountImpl extends CosmeticImpl<MountType, MountBehavior> implements Mount {
 

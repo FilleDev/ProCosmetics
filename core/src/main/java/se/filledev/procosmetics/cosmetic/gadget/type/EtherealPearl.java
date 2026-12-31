@@ -37,8 +37,8 @@ import org.jetbrains.annotations.Nullable;
 import se.filledev.procosmetics.api.cosmetic.CosmeticContext;
 import se.filledev.procosmetics.api.cosmetic.gadget.GadgetBehavior;
 import se.filledev.procosmetics.api.cosmetic.gadget.GadgetType;
+import se.filledev.procosmetics.api.util.MetadataUtil;
 import se.filledev.procosmetics.util.LocationUtil;
-import se.filledev.procosmetics.util.MetadataUtil;
 
 public class EtherealPearl implements GadgetBehavior, Listener {
 

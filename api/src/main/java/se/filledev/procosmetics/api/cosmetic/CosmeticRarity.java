@@ -19,8 +19,8 @@ package se.filledev.procosmetics.api.cosmetic;
 
 import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
 import org.bukkit.FireworkEffect;
-import se.filledev.procosmetics.api.locale.Translator;
 import se.filledev.procosmetics.api.cosmetic.registry.CosmeticRarityRegistry;
+import se.filledev.procosmetics.api.locale.Translator;
 
 /**
  * Represents the rarity tier of a cosmetic.

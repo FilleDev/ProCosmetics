@@ -17,6 +17,7 @@
  */
 package se.filledev.procosmetics.storage.connection.file;
 
+import org.sqlite.SQLiteConfig;
 import org.sqlite.SQLiteDataSource;
 import org.sqlite.SQLiteJDBCLoader;
 import se.filledev.procosmetics.ProCosmeticsPlugin;
@@ -27,7 +28,6 @@ import java.io.File;
 import java.io.IOException;
 import java.sql.Connection;
 import java.sql.SQLException;
-import java.sql.Statement;
 import java.util.logging.Level;
 
 public class SqliteConnectionProvider implements ConnectionProvider {
@@ -51,15 +51,11 @@ public class SqliteConnectionProvider implements ConnectionProvider {
         } catch (Exception e) {
             plugin.getLogger().log(Level.SEVERE, "Failed to initialize the SQLiteJDBCLoader.", e);
         }
-        dataSource = new SQLiteDataSource();
-        dataSource.setUrl("jdbc:sqlite:" + file);
+        SQLiteConfig sqliteConfig = new SQLiteConfig();
+        sqliteConfig.enforceForeignKeys(true);
 
-        try (Connection connection = getConnection();
-             Statement statement = connection.createStatement()) {
-            statement.execute("PRAGMA foreign_keys = ON;");
-        } catch (SQLException e) {
-            plugin.getLogger().log(Level.WARNING, "Failed to enable foreign keys in SQLite.", e);
-        }
+        dataSource = new SQLiteDataSource(sqliteConfig);
+        dataSource.setUrl("jdbc:sqlite:" + file);
     }
 
     @Override
