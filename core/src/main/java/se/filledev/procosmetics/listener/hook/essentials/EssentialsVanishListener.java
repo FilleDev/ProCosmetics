@@ -45,11 +45,7 @@ public class EssentialsVanishListener implements Listener, VanishHook {
             return;
         }
 
-        if (event.getValue()) {
-            plugin.getVanishManager().hideCosmetics(player);
-        } else {
-            plugin.getVanishManager().updateCosmeticsLater(player);
-        }
+        plugin.getVanishManager().updateCosmetics(player, this, event.getValue());
     }
 
     @Override

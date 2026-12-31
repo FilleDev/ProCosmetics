@@ -24,25 +24,23 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
-import org.bukkit.metadata.MetadataValue;
 import se.filledev.procosmetics.ProCosmeticsPlugin;
 import se.filledev.procosmetics.api.user.User;
-import se.filledev.procosmetics.util.AbstractRunnable;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 
 public class VanishManager {
 
-    // Metadata set by most vanish plugins (SuperVanish, PremiumVanish, Essentials, VanishNoPacket etc.)
-    private static final String VANISHED_METADATA = "vanished";
-
     private final ProCosmeticsPlugin plugin;
     private final List<VanishHook> hooks = new ArrayList<>();
     private final Set<UUID> hiddenPlayers = new HashSet<>();
+    private final Map<UUID, VanishChange> activeChanges = new HashMap<>();
 
     public VanishManager(ProCosmeticsPlugin plugin) {
         this.plugin = plugin;
@@ -50,8 +48,6 @@ public class VanishManager {
 
     public void registerListeners() {
         plugin.getServer().getPluginManager().registerEvents(new Listeners(), plugin);
-        // Catches vanish plugins without a hook and plugins that vanish players without calling an event
-        plugin.getServer().getScheduler().runTaskTimer(plugin, new VanishRunnable(), 20L, 20L);
     }
 
     public void registerHook(VanishHook hook) {
@@ -59,46 +55,35 @@ public class VanishManager {
     }
 
     public boolean isVanished(Player player) {
-        for (MetadataValue value : player.getMetadata(VANISHED_METADATA)) {
-            if (value.asBoolean()) {
-                return true;
-            }
-        }
+        VanishChange change = activeChanges.get(player.getUniqueId());
 
         for (VanishHook hook : hooks) {
-            if (hook.isVanished(player)) {
+            boolean vanished = change != null && change.hook() == hook ? change.vanished() : hook.isVanished(player);
+            if (vanished) {
                 return true;
             }
         }
         return false;
     }
 
-    /**
-     * Hides the cosmetics of a player that is about to vanish. Vanish plugins call their vanish
-     * events before the player is vanished, so the vanish state cannot be checked here.
-     */
-    public void hideCosmetics(Player player) {
+    public void updateCosmetics(Player player, VanishHook hook, boolean vanished) {
         if (!player.isOnline()) {
             return;
         }
-        User user = plugin.getUserManager().getConnected(player);
+        UUID uuid = player.getUniqueId();
 
-        if (user == null) {
-            return;
-        }
-        hiddenPlayers.add(player.getUniqueId());
-        user.unequipCosmetics(true, false);
-    }
-
-    /**
-     * Updates the cosmetics on the next tick, when the vanish plugin has applied the new vanish state.
-     */
-    public void updateCosmeticsLater(Player player) {
-        plugin.getServer().getScheduler().runTask(plugin, () -> {
-            if (player.isOnline()) {
-                updateCosmetics(player);
+        // The event can fire before the hook reports the new state. Use the event state
+        // for that hook while updating cosmetics, including any equip checks.
+        VanishChange previous = activeChanges.put(uuid, new VanishChange(hook, vanished));
+        try {
+            updateCosmetics(player);
+        } finally {
+            if (previous == null) {
+                activeChanges.remove(uuid);
+            } else {
+                activeChanges.put(uuid, previous);
             }
-        });
+        }
     }
 
     public void updateCosmetics(Player player) {
@@ -123,8 +108,7 @@ public class VanishManager {
 
     private final class Listeners implements Listener {
 
-        // Must run before the saved cosmetics are equipped in UserManagerImpl (HIGH)
-        @EventHandler(priority = EventPriority.NORMAL)
+        @EventHandler(priority = EventPriority.MONITOR)
         private void onJoin(PlayerJoinEvent event) {
             updateCosmetics(event.getPlayer());
         }
@@ -135,17 +119,6 @@ public class VanishManager {
         }
     }
 
-    private final class VanishRunnable extends AbstractRunnable {
-
-        @Override
-        public void run() {
-            for (User user : plugin.getUserManager().getAllConnected()) {
-                Player player = user.getPlayer();
-
-                if (player != null) {
-                    updateCosmetics(user, player);
-                }
-            }
-        }
+    private record VanishChange(VanishHook hook, boolean vanished) {
     }
 }

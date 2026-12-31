@@ -38,12 +38,12 @@ public class CMIVanishListener implements Listener, VanishHook {
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onVanish(CMIPlayerVanishEvent event) {
-        plugin.getVanishManager().hideCosmetics(event.getPlayer());
+        plugin.getVanishManager().updateCosmetics(event.getPlayer(), this, true);
     }
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onUnVanish(CMIPlayerUnVanishEvent event) {
-        plugin.getVanishManager().updateCosmeticsLater(event.getPlayer());
+        plugin.getVanishManager().updateCosmetics(event.getPlayer(), this, false);
     }
 
     @Override

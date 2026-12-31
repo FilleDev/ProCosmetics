@@ -81,6 +81,7 @@ public class UserManagerImpl implements UserManager {
                 cached.invalidate(player.getUniqueId());
                 cachedIds.invalidate(user.getDatabaseId());
                 connected.put(player.getUniqueId(), user);
+                plugin.getVanishManager().updateCosmetics(player);
 
                 if (player.getGameMode() != GameMode.SPECTATOR) {
                     user.equipSavedCosmetics(true);
