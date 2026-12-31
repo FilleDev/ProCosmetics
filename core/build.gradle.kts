@@ -34,6 +34,7 @@ dependencies {
     library("dev.dejvokep:boosted-yaml:1.3.8")
     library("org.mongodb:mongodb-driver-sync:5.17.0")
     library("com.zaxxer:HikariCP:7.1.0")
+    library("org.postgresql:postgresql:42.7.15")
     library("redis.clients:jedis:8.1.0")
     compileOnly("org.xerial:sqlite-jdbc:3.55.0.0") // Included in Spigot
 
