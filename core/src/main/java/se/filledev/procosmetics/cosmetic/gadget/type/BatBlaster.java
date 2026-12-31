@@ -92,6 +92,7 @@ public class BatBlaster implements GadgetBehavior {
                     entity.getWorld().playSound(location, Sound.ENTITY_BAT_HURT, 0.3f, 1.0f);
                     entity.remove();
                     iterator.remove();
+                    break;
                 }
             }
         }
