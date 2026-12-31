@@ -90,11 +90,15 @@ public class CosmeticRegistryImpl<T extends CosmeticType<T, B>,
 
     @Override
     public boolean unregister(String key) {
-        return types.remove(key.toLowerCase()) != null;
+        String lowerCaseKey = key.toLowerCase();
+
+        enabledTypes.remove(lowerCaseKey);
+        return types.remove(lowerCaseKey) != null;
     }
 
     @Override
     public void clear() {
         types.clear();
+        enabledTypes.clear();
     }
 }
