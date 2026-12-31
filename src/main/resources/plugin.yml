@@ -5,6 +5,8 @@ main: se.filledev.procosmetics.ProCosmeticsPlugin
 load: POSTWORLD
 softdepend: [ CMI, Essentials, MVdWPlaceholderAPI, Multiverse-Core, PremiumVanish, PlaceholderAPI, PlayerPoints, PlotSquared, SuperVanish, Vault, WorldEdit, WorldGuard ]
 api-version: 1.21
+libraries:
+@LIBRARIES@
 commands:
   procosmetics:
     description: ProCosmetics Command

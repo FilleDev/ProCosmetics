@@ -9,6 +9,13 @@ repositories {
     maven("https://jitpack.io") // SuperVanish
 }
 
+// Libraries the server downloads on startup (listed in plugin.yml), so they are not shaded
+val library: Configuration by configurations.creating
+
+configurations.compileOnly {
+    extendsFrom(library)
+}
+
 dependencies {
     // Spigot API
     compileOnly("org.spigotmc:spigot:26.4-R0.1-SNAPSHOT") // Includes libs
@@ -20,20 +27,22 @@ dependencies {
     compileOnly("org.jetbrains:annotations:26.1.0")
 
     // Runtime libraries (will be shaded)
-    implementation("dev.dejvokep:boosted-yaml:1.3.8")
     implementation("com.github.FilleDev:NoteBlockAPI:1.7.0")
-    implementation("org.mongodb:mongodb-driver-sync:5.17.0")
-    implementation("com.zaxxer:HikariCP:7.1.0")
-    implementation("redis.clients:jedis:8.1.0")
     implementation("org.bstats:bstats-bukkit:3.2.1")
+
+    // Runtime libraries (downloaded by the server)
+    library("dev.dejvokep:boosted-yaml:1.3.8")
+    library("org.mongodb:mongodb-driver-sync:5.17.0")
+    library("com.zaxxer:HikariCP:7.1.0")
+    library("redis.clients:jedis:8.1.0")
     compileOnly("org.xerial:sqlite-jdbc:3.55.0.0") // Included in Spigot
 
-    implementation("net.kyori:adventure-api:4.26.1")
-    implementation("net.kyori:adventure-text-minimessage:4.26.1")
-    implementation("net.kyori:adventure-text-serializer-json:4.26.1")
-    implementation("net.kyori:adventure-text-serializer-gson:4.26.1")
-    implementation("net.kyori:adventure-text-serializer-legacy:4.26.1")
-    implementation("net.kyori:adventure-text-serializer-plain:4.26.1")
+    library("net.kyori:adventure-api:4.26.1")
+    library("net.kyori:adventure-text-minimessage:4.26.1")
+    library("net.kyori:adventure-text-serializer-json:4.26.1")
+    library("net.kyori:adventure-text-serializer-gson:4.26.1")
+    library("net.kyori:adventure-text-serializer-legacy:4.26.1")
+    library("net.kyori:adventure-text-serializer-plain:4.26.1")
 
     // Plugin hooks
     compileOnly("me.clip:placeholderapi:2.12.2")
