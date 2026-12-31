@@ -114,7 +114,7 @@ storage:
 # Redis is NOT required for multiserver setups. All data transactions remain safe without Redis.
 # This only provides instant visual synchronization for a smoother player experience.
 redis:
-  enable: false
+  enabled: false
   host: "localhost"
   port: 6379
   username: ""
